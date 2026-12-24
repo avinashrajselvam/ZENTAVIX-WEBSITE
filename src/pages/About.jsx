@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
-import { useEffect } from 'react';
 import {
   Lightbulb, ShieldCheck, Star, Users, Eye, TrendingUp,
   ArrowRight, Target, Telescope
 } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import SeoHead from '../components/SeoHead';
 import './About.css';
 
 const values = [
@@ -19,15 +19,13 @@ const values = [
 export default function About() {
   useScrollReveal();
 
-  useEffect(() => {
-    document.title = 'About Zentavix | Technology & Digital Solutions';
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute('content', 'Learn about Zentavix Private Limited — a technology and digital solutions company focused on helping businesses adopt modern technology.');
-  }, []);
-
   return (
     <div className="page-wrapper">
+      <SeoHead
+        title="About Zentavix Private Limited | IT Solutions in Arakkonam, Tamil Nadu"
+        description="Learn about Zentavix Private Limited (CIN: U62011TN2026PTC197506), a software development and IT solutions company in Arakkonam, Tamil Nadu."
+        canonicalPath="/about"
+      />
       {/* ── HERO ─────────────────────────────────────────────── */}
       <section className="hero about-hero" aria-label="About Hero">
         <div className="container">
@@ -65,8 +63,9 @@ export default function About() {
               <span className="eyebrow">Who We Are</span>
               <h2 className="display-md" style={{ marginBottom: '24px' }}>Who We Are</h2>
               <p className="body-lg" style={{ marginBottom: '20px' }}>
-                Zentavix Private Limited is a technology and digital solutions company
-                focused on helping businesses adopt modern technology.
+                Zentavix Private Limited (CIN: U62011TN2026PTC197506) is a registered
+                software development company in Arakkonam, Tamil Nadu, focused on
+                helping businesses adopt modern technology.
               </p>
               <p className="body-lg" style={{ marginBottom: '32px' }}>
                 We bring together software development, web and mobile solutions, AI,

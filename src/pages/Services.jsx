@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
   Code2, Globe, Brain, Zap, TrendingUp, Palette, Server, Layers,
   ArrowRight, CheckCircle2, ChevronRight
 } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import SeoHead from '../components/SeoHead';
 import './Services.css';
 
 const categories = [
@@ -133,17 +134,15 @@ export default function Services() {
   useScrollReveal();
   const [activeTab, setActiveTab] = useState('software');
 
-  useEffect(() => {
-    document.title = 'Services | Software, AI, Automation & Digital Solutions | Zentavix';
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute('content', 'Zentavix provides software development, AI, automation, web & mobile, digital marketing, UI/UX, IT services, and custom digital solutions for businesses.');
-  }, []);
-
   const active = categories.find((c) => c.id === activeTab) || categories[0];
 
   return (
     <div className="page-wrapper">
+      <SeoHead
+        title="Services | Software Development & IT Solutions in Arakkonam | Zentavix"
+        description="Explore custom software development in Tamil Nadu, web & mobile apps, AI solutions, automation, UI/UX, and IT solutions in Arakkonam from Zentavix Private Limited."
+        canonicalPath="/services"
+      />
       {/* ── HERO ─────────────────────────────────────────────── */}
       <section className="hero services-hero" aria-label="Services Hero">
         <div className="container">
@@ -157,8 +156,8 @@ export default function Services() {
               <span className="accent">Your Business</span>
             </h1>
             <p className="hero-subtitle">
-              From software and digital experiences to AI, automation, and marketing,
-              Zentavix provides a complete range of technology solutions.
+              From custom software development in Tamil Nadu and digital experiences to AI,
+              automation, and IT solutions in Arakkonam, Zentavix provides end-to-end technology services.
             </p>
             <div className="hero-actions">
               <Link to="/contact" className="btn btn-white btn-lg">
