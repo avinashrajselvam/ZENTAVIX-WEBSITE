@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import SeoHead from '../components/SeoHead';
+import { PUBLIC_ROUTES_META } from '../seo/routesMeta';
 import './Services.css';
 
 const categories = [
@@ -138,11 +139,7 @@ export default function Services() {
 
   return (
     <div className="page-wrapper">
-      <SeoHead
-        title="Services | Software Development & IT Solutions in Arakkonam | Zentavix"
-        description="Explore custom software development in Tamil Nadu, web & mobile apps, AI solutions, automation, UI/UX, and IT solutions in Arakkonam from Zentavix Private Limited."
-        canonicalPath="/services"
-      />
+      <SeoHead {...PUBLIC_ROUTES_META['/services']} />
       {/* ── HERO ─────────────────────────────────────────────── */}
       <section className="hero services-hero" aria-label="Services Hero">
         <div className="container">

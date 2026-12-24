@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import SeoHead from '../components/SeoHead';
+import { PUBLIC_ROUTES_META } from '../seo/routesMeta';
 import './Industries.css';
 
 const industries = [
@@ -98,11 +99,7 @@ export default function Industries() {
 
   return (
     <div className="page-wrapper">
-      <SeoHead
-        title="Industries | Software & Digital Solutions in Tamil Nadu | Zentavix"
-        description="Zentavix Private Limited delivers custom software and IT solutions for retail, education, healthcare, manufacturing, finance, logistics, and startups in Tamil Nadu."
-        canonicalPath="/industries"
-      />
+      <SeoHead {...PUBLIC_ROUTES_META['/industries']} />
       {/* ── HERO ─────────────────────────────────────────────── */}
       <section className="hero industries-hero" aria-label="Industries Hero">
         <div className="container">
