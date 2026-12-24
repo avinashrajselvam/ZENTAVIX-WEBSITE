@@ -21,12 +21,34 @@
           "value": "text/plain; charset=utf-8"
         }
       ]
+    },
+    {
+      "source": "/admin",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/admin/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
     }
   ],
   "rewrites": [
     {
-      "source": "/((?!.*\\.[\\w]+$).*)",
-      "destination": "/index.html"
+      "source": "/admin",
+      "destination": "/_spa.html"
+    },
+    {
+      "source": "/admin/(.*)",
+      "destination": "/_spa.html"
     }
   ]
 }

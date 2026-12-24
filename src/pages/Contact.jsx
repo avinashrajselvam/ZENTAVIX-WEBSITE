@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import SeoHead from '../components/SeoHead';
+import { PUBLIC_ROUTES_META } from '../seo/routesMeta';
 import './Contact.css';
 
 const serviceOptions = [
@@ -140,11 +141,7 @@ export default function Contact() {
 
   return (
     <div className="page-wrapper">
-      <SeoHead
-        title="Contact Zentavix Private Limited | Arakkonam, Tamil Nadu"
-        description="Contact Zentavix Private Limited at Stuartpet, Arakkonam, Tamil Nadu for custom software development, web & mobile apps, AI solutions, and IT consulting."
-        canonicalPath="/contact"
-      />
+      <SeoHead {...PUBLIC_ROUTES_META['/contact']} />
       {/* ── HERO ─────────────────────────────────────────────── */}
       <section className="hero contact-hero" aria-label="Contact Hero">
         <div className="container">

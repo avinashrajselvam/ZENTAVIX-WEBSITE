@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import SeoHead from '../components/SeoHead';
+import { PUBLIC_ROUTES_META } from '../seo/routesMeta';
 import './Home.css';
 
 /* ── Data ────────────────────────────────────────────────────── */
@@ -245,13 +246,7 @@ export default function Home() {
 
   return (
     <div className="page-wrapper">
-      <SeoHead
-        title="Zentavix Private Limited | Software Development Company in Arakkonam"
-        description="Zentavix Private Limited is a software development and IT solutions company in Arakkonam, Tamil Nadu, delivering custom software, web, mobile, AI, and automation."
-        canonicalPath="/"
-        ogTitle="Zentavix Private Limited | Software Development Company in Arakkonam"
-        ogDescription="Software development, web & mobile apps, AI solutions, and IT services in Arakkonam, Tamil Nadu."
-      />
+      <SeoHead {...PUBLIC_ROUTES_META['/']} />
       {/* ── HERO ─────────────────────────────────────────────── */}
       <section className="home-hero" aria-label="Hero">
         <div className="container home-hero__inner">

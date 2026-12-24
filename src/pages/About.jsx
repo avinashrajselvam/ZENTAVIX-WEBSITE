@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import SeoHead from '../components/SeoHead';
+import { PUBLIC_ROUTES_META } from '../seo/routesMeta';
 import './About.css';
 
 const values = [
@@ -21,11 +22,7 @@ export default function About() {
 
   return (
     <div className="page-wrapper">
-      <SeoHead
-        title="About Zentavix Private Limited | IT Solutions in Arakkonam, Tamil Nadu"
-        description="Learn about Zentavix Private Limited (CIN: U62011TN2026PTC197506), a software development and IT solutions company in Arakkonam, Tamil Nadu."
-        canonicalPath="/about"
-      />
+      <SeoHead {...PUBLIC_ROUTES_META['/about']} />
       {/* ── HERO ─────────────────────────────────────────────── */}
       <section className="hero about-hero" aria-label="About Hero">
         <div className="container">
