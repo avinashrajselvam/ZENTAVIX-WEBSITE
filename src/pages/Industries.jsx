@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { useEffect } from 'react';
 import {
   ShoppingBag, GraduationCap, Heart, Factory, Banknote, Building,
   Truck, Hotel, ShoppingCart, Briefcase, Rocket, Store,
@@ -7,6 +6,7 @@ import {
   Code2, Globe, Brain, Zap, BarChart3, Layers
 } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import SeoHead from '../components/SeoHead';
 import './Industries.css';
 
 const industries = [
@@ -96,15 +96,13 @@ const crossSolutions = [
 export default function Industries() {
   useScrollReveal();
 
-  useEffect(() => {
-    document.title = 'Industries | Technology Solutions for Modern Businesses | Zentavix';
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute('content', 'Zentavix provides flexible digital solutions for retail, education, healthcare, manufacturing, finance, real estate, logistics, startups, and more.');
-  }, []);
-
   return (
     <div className="page-wrapper">
+      <SeoHead
+        title="Industries | Software & Digital Solutions in Tamil Nadu | Zentavix"
+        description="Zentavix Private Limited delivers custom software and IT solutions for retail, education, healthcare, manufacturing, finance, logistics, and startups in Tamil Nadu."
+        canonicalPath="/industries"
+      />
       {/* ── HERO ─────────────────────────────────────────────── */}
       <section className="hero industries-hero" aria-label="Industries Hero">
         <div className="container">

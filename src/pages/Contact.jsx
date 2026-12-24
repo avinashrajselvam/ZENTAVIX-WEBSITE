@@ -1,9 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
   Mail, Phone, MapPin, Clock, MessageCircle, ArrowRight, CheckCircle2, Send,
   Copy, Check, ExternalLink, Navigation, Building2
 } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import SeoHead from '../components/SeoHead';
 import './Contact.css';
 
 const serviceOptions = [
@@ -85,13 +86,6 @@ export default function Contact() {
     setTimeout(() => setCopied(false), 2500);
   };
 
-  useEffect(() => {
-    document.title = 'Contact Zentavix | Let\'s Build Something Better';
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute('content', 'Have an idea, a business challenge, or a digital project? Contact Zentavix and let\'s discuss how we can help you.');
-  }, []);
-
   const handleChange = (e) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
@@ -146,6 +140,11 @@ export default function Contact() {
 
   return (
     <div className="page-wrapper">
+      <SeoHead
+        title="Contact Zentavix Private Limited | Arakkonam, Tamil Nadu"
+        description="Contact Zentavix Private Limited at Stuartpet, Arakkonam, Tamil Nadu for custom software development, web & mobile apps, AI solutions, and IT consulting."
+        canonicalPath="/contact"
+      />
       {/* ── HERO ─────────────────────────────────────────────── */}
       <section className="hero contact-hero" aria-label="Contact Hero">
         <div className="container">

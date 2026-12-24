@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { useEffect, useRef } from 'react';
 import {
   ArrowRight, Code2, Globe, Brain, Zap, TrendingUp,
   Palette, Server, Layers, CheckCircle2, ChevronRight,
@@ -7,6 +6,7 @@ import {
   ShieldCheck, Users, Lightbulb, Rocket, HeartHandshake, Scale
 } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import SeoHead from '../components/SeoHead';
 import './Home.css';
 
 /* ── Data ────────────────────────────────────────────────────── */
@@ -243,15 +243,15 @@ function HeroVisual() {
 export default function Home() {
   useScrollReveal();
 
-  useEffect(() => {
-    document.title = 'Zentavix Private Limited | Smart Technology & Digital Solutions';
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute('content', 'Zentavix delivers software, digital experiences, AI solutions, automation, and technology services that help businesses work smarter, operate efficiently, and grow faster.');
-  }, []);
-
   return (
     <div className="page-wrapper">
+      <SeoHead
+        title="Zentavix Private Limited | Software Development Company in Arakkonam"
+        description="Zentavix Private Limited is a software development and IT solutions company in Arakkonam, Tamil Nadu, delivering custom software, web, mobile, AI, and automation."
+        canonicalPath="/"
+        ogTitle="Zentavix Private Limited | Software Development Company in Arakkonam"
+        ogDescription="Software development, web & mobile apps, AI solutions, and IT services in Arakkonam, Tamil Nadu."
+      />
       {/* ── HERO ─────────────────────────────────────────────── */}
       <section className="home-hero" aria-label="Hero">
         <div className="container home-hero__inner">
@@ -265,9 +265,9 @@ export default function Home() {
               with Technology
             </h1>
             <p className="hero-subtitle">
-              Zentavix delivers software, digital experiences, AI solutions,
-              automation, and technology services that help businesses work
-              smarter, operate efficiently, and grow faster.
+              Zentavix Private Limited is a software development company in Arakkonam
+              delivering custom software, IT solutions, AI, automation, and digital
+              services across Tamil Nadu.
             </p>
             <div className="hero-actions">
               <Link to="/contact" className="btn btn-white btn-lg">
@@ -295,9 +295,9 @@ export default function Home() {
             <span className="eyebrow">Technology That Works</span>
             <h2 className="display-md">Technology That Works for Your Business</h2>
             <p className="body-lg">
-              Every business has different challenges. Zentavix combines technology,
-              creativity, and business understanding to create practical digital
-              solutions designed around your goals.
+              Every business has different challenges. Based in Arakkonam, Tamil Nadu,
+              Zentavix combines software engineering, creativity, and business
+              understanding to deliver practical IT solutions in Arakkonam and beyond.
             </p>
           </div>
           <div className="grid-3 intro-highlights">
