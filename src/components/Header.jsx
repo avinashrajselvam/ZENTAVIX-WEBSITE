@@ -25,7 +25,7 @@ export default function Header() {
 
   // Close menu on route change
   useEffect(() => {
-    setMobileOpen(false);
+    queueMicrotask(() => setMobileOpen(false));
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [location.pathname]);
 
@@ -45,7 +45,7 @@ export default function Header() {
         <div className="container header__inner">
           {/* Logo */}
           <Link to="/" className="header__logo" aria-label="Zentavix Home">
-            <img src="/logo.png" alt="Zentavix Logo" className="header__logo-img" />
+            <img src="/logo.png" alt="Zentavix Private Limited Logo" width="40" height="40" className="header__logo-img" />
             <span className="header__logo-text">
               <span className="header__logo-name">ZENTAVIX</span>
               <span className="header__logo-sub">PRIVATE LIMITED</span>
@@ -103,7 +103,7 @@ export default function Header() {
       >
         <div className="mobile-nav__header">
           <Link to="/" className="header__logo" onClick={() => setMobileOpen(false)}>
-            <img src="/logo.png" alt="Zentavix Logo" className="header__logo-img" />
+            <img src="/logo.png" alt="Zentavix Private Limited Logo" width="40" height="40" className="header__logo-img" />
             <span className="header__logo-text">
               <span className="header__logo-name">ZENTAVIX</span>
               <span className="header__logo-sub">PRIVATE LIMITED</span>

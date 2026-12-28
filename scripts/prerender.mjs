@@ -87,6 +87,23 @@ async function prerender() {
       `<meta name="twitter:description" content="${escapeHtml(ogDescription)}" />`
     );
 
+    if (meta.breadcrumbs?.length) {
+      const breadcrumbSchema = {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: meta.breadcrumbs.map((item, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: item.name,
+          item: `${SITE_URL}${item.path === '/' ? '/' : item.path}`,
+        })),
+      };
+      html = html.replace(
+        '</head>',
+        `  <script type="application/ld+json" data-seo-breadcrumb="true">${JSON.stringify(breadcrumbSchema)}</script>\n  </head>`
+      );
+    }
+
     const outPath =
       route === '/'
         ? path.join(distDir, 'index.html')

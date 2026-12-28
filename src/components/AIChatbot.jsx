@@ -39,6 +39,7 @@ export default function AIChatbot() {
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const messagesEndRef = useRef(null);
+  const nextIdRef = useRef(2);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -55,7 +56,7 @@ export default function AIChatbot() {
     if (!query || loading) return;
 
     const userMsg = {
-      id: Date.now(),
+      id: nextIdRef.current++,
       sender: 'user',
       text: query,
       time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
@@ -68,7 +69,7 @@ export default function AIChatbot() {
     try {
       const responseText = await askZentaAI(query, messages);
       const botMsg = {
-        id: Date.now() + 1,
+        id: nextIdRef.current++,
         sender: 'bot',
         text: responseText,
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),

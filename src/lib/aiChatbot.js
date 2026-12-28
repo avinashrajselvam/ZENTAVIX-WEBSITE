@@ -12,7 +12,7 @@ About Zentavix:
 - Tagline: Smart Technology · Digital Solutions · Business Growth
 - Location: No. 34, Sathyamoorthy Street (2nd Floor), Stuartpet, Arakkonam - 631001, Tamil Nadu, India.
 - Phone & WhatsApp: +91 94453 70088
-- Email: zentavix@gmail.com
+- Email: hr@zentavixpvtltd.com
 - Hours: Mon – Sat, 9:00 AM – 6:00 PM IST
 
 Core Services Offered:
@@ -55,7 +55,7 @@ You can fill out our **Contact Form** with your budget range or message us on **
   if (query.includes('contact') || query.includes('phone') || query.includes('email') || query.includes('number') || query.includes('call')) {
     return `You can reach the Zentavix team directly at:
 • **Phone & WhatsApp:** +91 94453 70088
-• **Email:** zentavix@gmail.com
+• **Email:** hr@zentavixpvtltd.com
 • **Office:** No. 34, Sathyamoorthy Street (2nd Floor), Stuartpet, Arakkonam - 631001, Tamil Nadu.`;
   }
 
@@ -79,7 +79,7 @@ Stuartpet, Arakkonam - 631001, Tamil Nadu, India.`;
 Would you like more details about our services, or would you like to speak directly with our engineering team on WhatsApp (+91 94453 70088)?`;
 }
 
-export async function askZentaAI(userMessage, conversationHistory = []) {
+export async function askZentaAI(userMessage, _conversationHistory = []) {
   const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
 
   // 1. If Gemini API key is configured, use live Google Gemini AI

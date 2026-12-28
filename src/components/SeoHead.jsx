@@ -27,6 +27,35 @@ function removeHeadTag(selector) {
   document.head.querySelector(selector)?.remove();
 }
 
+function upsertBreadcrumbSchema(breadcrumbs) {
+  const selector = 'script[data-seo-breadcrumb="true"]';
+  if (!breadcrumbs || breadcrumbs.length === 0) {
+    removeHeadTag(selector);
+    return;
+  }
+
+  let script = document.head.querySelector(selector);
+  if (!script) {
+    script = document.createElement('script');
+    script.setAttribute('type', 'application/ld+json');
+    script.setAttribute('data-seo-breadcrumb', 'true');
+    document.head.appendChild(script);
+  }
+
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: `${SITE_URL}${item.path === '/' ? '/' : item.path}`,
+    })),
+  };
+
+  script.textContent = JSON.stringify(schema);
+}
+
 /**
  * Updates per-route document title, meta description, robots directive,
  * canonical URL, Open Graph, and Twitter Card tags.
@@ -43,6 +72,7 @@ export default function SeoHead({
   twitterTitle,
   twitterDescription,
   twitterImage = DEFAULT_IMAGE,
+  breadcrumbs,
 }) {
   const normalizedPath = canonicalPath === '/' ? '/' : `/${canonicalPath.replace(/^\/+/, '')}`;
   const canonicalUrl = `${SITE_URL}${normalizedPath}`;
@@ -61,9 +91,11 @@ export default function SeoHead({
     if (noindex) {
       removeHeadTag('link[rel="canonical"]');
       removeHeadTag('meta[property="og:url"]');
+      removeHeadTag('script[data-seo-breadcrumb="true"]');
     } else {
       upsertCanonical(canonicalUrl);
       upsertMeta('property', 'og:url', canonicalUrl);
+      upsertBreadcrumbSchema(breadcrumbs);
     }
 
     upsertMeta('property', 'og:type', ogType);
@@ -92,6 +124,7 @@ export default function SeoHead({
     twitterTitle,
     twitterDescription,
     twitterImage,
+    breadcrumbs,
   ]);
 
   return null;
