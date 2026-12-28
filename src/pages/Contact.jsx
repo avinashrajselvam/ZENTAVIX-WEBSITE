@@ -70,6 +70,7 @@ const emptyForm = {
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
 import { sendEnquiryEmail } from '../lib/emailService';
 import { generateWhatsAppLink, sendWhatsAppNotification } from '../lib/whatsappService';
+import { trackEvent } from '../lib/analytics';
 
 export default function Contact() {
   useScrollReveal();
@@ -131,6 +132,11 @@ export default function Contact() {
       setLastSubmitted(currentForm);
       setSubmitted(true);
       setForm(emptyForm);
+      trackEvent('generate_lead', {
+        service_category: currentForm.service,
+        contact_method: currentForm.contactMethod || 'Email',
+        has_budget: Boolean(currentForm.budget),
+      });
     } catch (err) {
       console.error('Submission error:', err);
       setErrorMsg(err.message || 'Failed to submit enquiry. Please try again or reach out on WhatsApp.');
@@ -162,6 +168,7 @@ export default function Contact() {
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-white btn-lg"
+              onClick={() => trackEvent('whatsapp_click', { location: 'contact_hero' })}
             >
               <MessageCircle size={18} />
               Chat on WhatsApp
@@ -195,6 +202,7 @@ export default function Contact() {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="btn"
+                      onClick={() => trackEvent('whatsapp_click', { location: 'contact_success' })}
                       style={{
                         background: '#25D366',
                         color: '#fff',
@@ -410,6 +418,12 @@ export default function Contact() {
                         className="info-card__primary"
                         target={href.startsWith('http') ? '_blank' : undefined}
                         rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                        onClick={() => {
+                          if (href.startsWith('mailto:')) trackEvent('email_click', { location: 'contact_info' });
+                          else if (href.startsWith('tel:')) trackEvent('phone_click', { location: 'contact_info' });
+                          else if (href.includes('wa.me')) trackEvent('whatsapp_click', { location: 'contact_info' });
+                          else if (href.includes('maps.google')) trackEvent('map_click', { location: 'contact_info' });
+                        }}
                       >
                         {primary}
                       </a>
@@ -428,6 +442,7 @@ export default function Contact() {
                 rel="noopener noreferrer"
                 className="whatsapp-cta"
                 id="whatsapp-chat-btn"
+                onClick={() => trackEvent('whatsapp_click', { location: 'contact_cta' })}
               >
                 <MessageCircle size={22} />
                 Chat With Us on WhatsApp
@@ -509,6 +524,7 @@ export default function Contact() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-primary map-btn"
+                  onClick={() => trackEvent('map_click', { location: 'contact_map' })}
                 >
                   <Navigation size={16} />
                   Get Directions

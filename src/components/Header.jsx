@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { Menu, X, ArrowRight } from 'lucide-react';
+import { trackEvent } from '../lib/analytics';
 import './Header.css';
 
 const navLinks = [
@@ -70,7 +71,11 @@ export default function Header() {
 
           {/* CTA */}
           <div className="header__actions">
-            <Link to="/contact" className="btn btn-primary btn-sm header__cta">
+            <Link
+              to="/contact"
+              className="btn btn-primary btn-sm header__cta"
+              onClick={() => trackEvent('cta_click', { cta_name: 'lets_talk', location: 'header' })}
+            >
               Let's Talk
               <ArrowRight size={15} />
             </Link>
@@ -111,7 +116,10 @@ export default function Header() {
           </Link>
           <button
             className="mobile-nav__close"
-            onClick={() => setMobileOpen(false)}
+            onClick={() => {
+              trackEvent('cta_click', { cta_name: 'lets_talk', location: 'mobile_nav' });
+              setMobileOpen(false);
+            }}
             aria-label="Close navigation"
           >
             <X size={22} />
@@ -127,7 +135,10 @@ export default function Header() {
                 className={({ isActive }) =>
                   `mobile-nav__link${isActive ? ' mobile-nav__link--active' : ''}`
                 }
-                onClick={() => setMobileOpen(false)}
+                onClick={() => {
+              trackEvent('cta_click', { cta_name: 'lets_talk', location: 'mobile_nav' });
+              setMobileOpen(false);
+            }}
               >
                 {link.label}
                 <ArrowRight size={16} />
@@ -141,7 +152,10 @@ export default function Header() {
             to="/contact"
             className="btn btn-primary w-full"
             style={{ justifyContent: 'center' }}
-            onClick={() => setMobileOpen(false)}
+            onClick={() => {
+              trackEvent('cta_click', { cta_name: 'lets_talk', location: 'mobile_nav' });
+              setMobileOpen(false);
+            }}
           >
             Let's Talk
             <ArrowRight size={16} />

@@ -69,10 +69,13 @@ export default function PrivacyPolicy() {
             <div>
               <h2 className="heading-md" style={{ marginBottom: '10px' }}>4. Third-Party Services</h2>
               <p className="body-md">
-                Our website uses trusted infrastructure and service providers strictly to operate site features,
-                including Vercel (hosting), Supabase (enquiry storage and admin authentication), EmailJS / Web3Forms
-                (enquiry email delivery), Google Fonts, Google Maps (office location embed on the Contact page),
-                and WhatsApp (when you choose to message us directly).
+                Our website uses trusted infrastructure and service providers strictly to operate site features
+                and, where you grant analytics consent, to measure aggregate site usage. These providers include
+                Vercel (hosting), Google Analytics 4 (loaded only after explicit analytics consent with advertising
+                signals denied), Supabase (enquiry storage and admin authentication), EmailJS / Web3Forms (enquiry
+                email delivery), Google Fonts, Google Maps (office location embed on the Contact page), and
+                WhatsApp (when you choose to message us directly). We do not send your name, email address, phone
+                number, or message contents to Google Analytics.
               </p>
             </div>
 

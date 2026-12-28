@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { X, Send, Sparkles } from 'lucide-react';
+import { trackEvent } from '../lib/analytics';
 import './WhatsAppWidget.css';
 
 // Official Crisp WhatsApp Brand Logo
@@ -34,6 +35,10 @@ export default function WhatsAppWidget() {
   const handleSend = (textToSend) => {
     const finalMsg = textToSend || message || 'Hello Zentavix, I am interested in your digital technology services.';
     const url = `https://wa.me/${companyNumber}?text=${encodeURIComponent(finalMsg)}`;
+    trackEvent('whatsapp_click', {
+      location: 'floating_widget',
+      trigger: textToSend ? 'quick_option' : 'custom_message',
+    });
     window.open(url, '_blank', 'noopener,noreferrer');
     setIsOpen(false);
     setMessage('');

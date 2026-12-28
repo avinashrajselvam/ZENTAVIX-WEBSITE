@@ -7,6 +7,7 @@ import {
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import SeoHead from '../components/SeoHead';
 import { PUBLIC_ROUTES_META } from '../seo/routesMeta';
+import { trackEvent } from '../lib/analytics';
 import './Services.css';
 
 const categories = [
@@ -157,7 +158,11 @@ export default function Services() {
               automation, and IT solutions in Arakkonam, Zentavix provides end-to-end technology services.
             </p>
             <div className="hero-actions">
-              <Link to="/contact" className="btn btn-white btn-lg">
+              <Link
+                to="/contact"
+                className="btn btn-white btn-lg"
+                onClick={() => trackEvent('get_quote_click', { location: 'services_hero', cta_name: 'discuss_your_project' })}
+              >
                 Discuss Your Project
                 <ArrowRight size={18} />
               </Link>
@@ -183,7 +188,10 @@ export default function Services() {
               <button
                 key={id}
                 className={`svc-tab${activeTab === id ? ' svc-tab--active' : ''}`}
-                onClick={() => setActiveTab(id)}
+                onClick={() => {
+                  setActiveTab(id);
+                  trackEvent('service_view', { service_id: id, service_category: title, source: 'services_tabs' });
+                }}
                 aria-pressed={activeTab === id}
               >
                 <div className="svc-tab__icon">
@@ -217,7 +225,11 @@ export default function Services() {
                 </div>
               ))}
             </div>
-            <Link to="/contact" className="btn btn-primary svc-detail__cta">
+            <Link
+              to="/contact"
+              className="btn btn-primary svc-detail__cta"
+              onClick={() => trackEvent('get_quote_click', { location: 'services_detail', service_category: active.title })}
+            >
               Enquire About {active.title}
               <ArrowRight size={17} />
             </Link>
@@ -293,7 +305,11 @@ export default function Services() {
           <p className="body-lg" style={{ marginBottom: '40px', maxWidth: '480px', margin: '0 auto 40px' }}>
             Tell us about your business challenge. Our team can help identify the right technology approach.
           </p>
-          <Link to="/contact" className="btn btn-primary btn-lg">
+          <Link
+            to="/contact"
+            className="btn btn-primary btn-lg"
+            onClick={() => trackEvent('get_quote_click', { location: 'services_bottom_cta', cta_name: 'discuss_your_requirement' })}
+          >
             Discuss Your Requirement
             <ArrowRight size={18} />
           </Link>

@@ -8,6 +8,7 @@ import {
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import SeoHead from '../components/SeoHead';
 import { PUBLIC_ROUTES_META } from '../seo/routesMeta';
+import { trackEvent } from '../lib/analytics';
 import './Industries.css';
 
 const industries = [
@@ -116,7 +117,11 @@ export default function Industries() {
               models, workflows, and growth goals.
             </p>
             <div className="hero-actions">
-              <Link to="/contact" className="btn btn-white btn-lg">
+              <Link
+                to="/contact"
+                className="btn btn-white btn-lg"
+                onClick={() => trackEvent('cta_click', { location: 'industries_hero', cta_name: 'talk_to_our_team' })}
+              >
                 Talk to Our Team
                 <ArrowRight size={18} />
               </Link>
@@ -193,7 +198,11 @@ export default function Industries() {
             Share your business challenges and goals. We'll identify the right
             technology solution for your specific industry.
           </p>
-          <Link to="/contact" className="btn btn-primary btn-lg">
+          <Link
+            to="/contact"
+            className="btn btn-primary btn-lg"
+            onClick={() => trackEvent('cta_click', { location: 'industries_bottom_cta', cta_name: 'talk_to_our_team' })}
+          >
             Talk to Our Team
             <ArrowRight size={18} />
           </Link>
