@@ -48,7 +48,7 @@ export default function WhatsAppWidget() {
           <div className="whatsapp-popup-header">
             <div className="whatsapp-header-avatar">
               <div className="whatsapp-avatar-img">
-                <img src="/logo.png" alt="Zentavix" />
+                <img src="/logo.png" alt="Zentavix Private Limited" width="40" height="40" />
               </div>
               <span className="online-indicator" />
             </div>

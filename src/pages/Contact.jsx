@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import {
   Mail, Phone, MapPin, Clock, MessageCircle, ArrowRight, CheckCircle2, Send,
-  Copy, Check, ExternalLink, Navigation, Building2
+  Copy, Check, Navigation, Building2
 } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import SeoHead from '../components/SeoHead';
@@ -27,9 +27,9 @@ const infoCards = [
   {
     Icon: Mail,
     title: 'Email',
-    primary: 'zentavix@gmail.com',
+    primary: 'hr@zentavixpvtltd.com',
     sub: 'We respond within 24 business hours',
-    href: 'mailto:zentavix@gmail.com',
+    href: 'mailto:hr@zentavixpvtltd.com',
   },
   {
     Icon: Phone,
@@ -498,7 +498,7 @@ export default function Contact() {
                   <div>
                     <strong>Direct Contact</strong>
                     <p>+91 94453 70088</p>
-                    <p>zentavix@gmail.com</p>
+                    <p>hr@zentavixpvtltd.com</p>
                   </div>
                 </div>
               </div>

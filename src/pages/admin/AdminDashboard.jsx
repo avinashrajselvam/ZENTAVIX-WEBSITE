@@ -3,14 +3,13 @@ import { useNavigate } from 'react-router-dom';
 import {
   Users, Mail, Phone, Calendar, Search, Filter,
   Download, LogOut, CheckCircle2, Clock, MessageSquare,
-  AlertCircle, RefreshCw, ChevronRight, Eye, X
+  AlertCircle, RefreshCw, Eye, X
 } from 'lucide-react';
 import { isSupabaseConfigured, supabase } from '../../lib/supabase';
 import SeoHead from '../../components/SeoHead';
 import './AdminDashboard.css';
 
 export default function AdminDashboard() {
-  const [user, setUser] = useState(null);
   const [enquiries, setEnquiries] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
@@ -62,7 +61,6 @@ export default function AdminDashboard() {
         navigate('/admin/login');
         return;
       }
-      setUser(session.user);
 
       const { data, error } = await supabase
         .from('enquiries')
@@ -79,8 +77,20 @@ export default function AdminDashboard() {
   }, [navigate]);
 
   useEffect(() => {
-    document.title = 'Admin Dashboard | Zentavix';
-    fetchEnquiries();
+    let active = true;
+    const loadInitial = async () => {
+      if (!isSupabaseConfigured || !supabase) {
+        if (active) {
+          await fetchEnquiries();
+        }
+        return;
+      }
+      if (active) {
+        await fetchEnquiries();
+      }
+    };
+    void loadInitial();
+    return () => { active = false; };
   }, [fetchEnquiries]);
 
   const handleLogout = async () => {
