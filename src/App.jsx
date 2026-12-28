@@ -9,6 +9,7 @@ import Industries from './pages/Industries';
 import Contact from './pages/Contact';
 import AdminLogin from './pages/admin/AdminLogin';
 import AdminDashboard from './pages/admin/AdminDashboard';
+import NotFound from './pages/NotFound';
 import WhatsAppWidget from './components/WhatsAppWidget';
 import AIChatbot from './components/AIChatbot';
 import './App.css';
@@ -34,6 +35,7 @@ function Layout() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Footer />
@@ -43,11 +45,19 @@ function Layout() {
   );
 }
 
+export function AppShell() {
+  return (
+    <>
+      <ScrollToTop />
+      <Layout />
+    </>
+  );
+}
+
 export default function App() {
   return (
     <BrowserRouter>
-      <ScrollToTop />
-      <Layout />
+      <AppShell />
     </BrowserRouter>
   );
 }

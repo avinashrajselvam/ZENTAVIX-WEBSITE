@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Lock, Mail, ArrowRight, ShieldCheck, AlertCircle } from 'lucide-react';
 import { isSupabaseConfigured, supabase } from '../../lib/supabase';
+import SeoHead from '../../components/SeoHead';
 import './AdminLogin.css';
 
 export default function AdminLogin() {
@@ -12,8 +13,6 @@ export default function AdminLogin() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    document.title = 'Admin Login | Zentavix Portal';
-    
     // Check if user is already logged in
     if (isSupabaseConfigured && supabase) {
       supabase.auth.getSession().then(({ data: { session } }) => {
@@ -55,6 +54,7 @@ export default function AdminLogin() {
 
   return (
     <div className="admin-login-page">
+      <SeoHead title="Admin Login | Zentavix Portal" noindex />
       <div className="admin-login-card">
         <div className="admin-login-header">
           <div className="admin-icon-wrap">

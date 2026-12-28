@@ -1,9 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import {
   Mail, Phone, MapPin, Clock, MessageCircle, ArrowRight, CheckCircle2, Send,
   Copy, Check, ExternalLink, Navigation, Building2
 } from 'lucide-react';
 import { useScrollReveal } from '../hooks/useScrollReveal';
+import SeoHead from '../components/SeoHead';
+import { PUBLIC_ROUTES_META } from '../seo/routesMeta';
 import './Contact.css';
 
 const serviceOptions = [
@@ -85,13 +87,6 @@ export default function Contact() {
     setTimeout(() => setCopied(false), 2500);
   };
 
-  useEffect(() => {
-    document.title = 'Contact Zentavix | Let\'s Build Something Better';
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute('content', 'Have an idea, a business challenge, or a digital project? Contact Zentavix and let\'s discuss how we can help you.');
-  }, []);
-
   const handleChange = (e) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
@@ -146,6 +141,7 @@ export default function Contact() {
 
   return (
     <div className="page-wrapper">
+      <SeoHead {...PUBLIC_ROUTES_META['/contact']} />
       {/* ── HERO ─────────────────────────────────────────────── */}
       <section className="hero contact-hero" aria-label="Contact Hero">
         <div className="container">

@@ -6,6 +6,7 @@ import {
   AlertCircle, RefreshCw, ChevronRight, Eye, X
 } from 'lucide-react';
 import { isSupabaseConfigured, supabase } from '../../lib/supabase';
+import SeoHead from '../../components/SeoHead';
 import './AdminDashboard.css';
 
 export default function AdminDashboard() {
@@ -171,6 +172,7 @@ export default function AdminDashboard() {
 
   return (
     <div className="admin-dashboard">
+      <SeoHead title="Admin Dashboard | Zentavix Portal" noindex />
       <div className="container">
         {/* Top Bar */}
         <div className="admin-topbar">
