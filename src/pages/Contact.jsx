@@ -49,8 +49,8 @@ const infoCards = [
   {
     Icon: MapPin,
     title: 'Office Address',
-    primary: 'No. 34, Sathyamoorthy Street (2nd Floor)',
-    sub: 'Stuartpet, Arakkonam - 631001, Tamil Nadu',
+    primary: 'No. 34, Sathyamoorthy Street',
+    sub: 'Stuartpet, Arakkonam, Tamil Nadu – 631001',
     href: 'https://maps.google.com/?q=No.+34,+Sathyamoorthy+Street,+Stuartpet,+Arakkonam+-+631001',
   },
   {
@@ -82,7 +82,7 @@ export default function Contact() {
   const [copied, setCopied] = useState(false);
 
   const handleCopyAddress = () => {
-    const fullAddress = 'No. 34, Sathyamoorthy Street(2nd Floor), Stuartpet, Arakkonam - 631001';
+    const fullAddress = 'No. 34, Sathyamoorthy Street, Stuartpet, Arakkonam, Tamil Nadu - 631001, India';
     navigator.clipboard.writeText(fullAddress);
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
@@ -463,7 +463,7 @@ export default function Contact() {
             </div>
             <h2 className="heading-lg">Our Office Location</h2>
             <p className="body-md">
-              No. 34, Sathyamoorthy Street (2nd Floor), Stuartpet, Arakkonam - 631001, Tamil Nadu, India
+              No. 34, Sathyamoorthy Street, Stuartpet, Arakkonam, Tamil Nadu – 631001, India
             </p>
           </div>
 
@@ -494,8 +494,8 @@ export default function Contact() {
                   <MapPin size={18} className="map-detail-icon" />
                   <div>
                     <strong>Zentavix Private Limited</strong>
-                    <p>No. 34, Sathyamoorthy Street (2nd Floor),</p>
-                    <p>Stuartpet, Arakkonam - 631001</p>
+                    <p>No. 34, Sathyamoorthy Street,</p>
+                    <p>Stuartpet, Arakkonam – 631001</p>
                     <p>Tamil Nadu, India</p>
                   </div>
                 </div>

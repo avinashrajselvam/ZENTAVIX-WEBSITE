@@ -10,7 +10,7 @@ Your goal is to warmly welcome visitors, explain our services, and guide them to
 About Zentavix:
 - Company: Zentavix Private Limited
 - Tagline: Smart Technology · Digital Solutions · Business Growth
-- Location: No. 34, Sathyamoorthy Street (2nd Floor), Stuartpet, Arakkonam - 631001, Tamil Nadu, India.
+- Location: No. 34, Sathyamoorthy Street, Stuartpet, Arakkonam, Tamil Nadu – 631001, India.
 - Phone & WhatsApp: +91 94453 70088
 - Email: hr@zentavixpvtltd.com
 - Hours: Mon – Sat, 9:00 AM – 6:00 PM IST
@@ -56,14 +56,14 @@ You can fill out our **Contact Form** with your budget range or message us on **
     return `You can reach the Zentavix team directly at:
 • **Phone & WhatsApp:** +91 94453 70088
 • **Email:** hr@zentavixpvtltd.com
-• **Office:** No. 34, Sathyamoorthy Street (2nd Floor), Stuartpet, Arakkonam - 631001, Tamil Nadu.`;
+• **Office:** No. 34, Sathyamoorthy Street, Stuartpet, Arakkonam, Tamil Nadu – 631001`;
   }
 
   if (query.includes('location') || query.includes('address') || query.includes('office') || query.includes('where')) {
     return `Our headquarters is located at:
 **Zentavix Private Limited**
-No. 34, Sathyamoorthy Street (2nd Floor),
-Stuartpet, Arakkonam - 631001, Tamil Nadu, India.`;
+No. 34, Sathyamoorthy Street,
+Stuartpet, Arakkonam, Tamil Nadu – 631001, India.`;
   }
 
   if (query.includes('whatsapp') || query.includes('chat')) {

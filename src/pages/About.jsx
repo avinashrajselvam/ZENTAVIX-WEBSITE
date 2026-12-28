@@ -70,7 +70,7 @@ export default function About() {
               <h2 className="display-md" style={{ marginBottom: '24px' }}>Who We Are</h2>
               <p className="body-lg" style={{ marginBottom: '20px' }}>
                 <strong>Zentavix Private Limited</strong> (CIN: U62011TN2026PTC197506),
-                incorporated on September 7, 2026 under RoC-Chennai, is a registered
+                incorporated on September 7, 2026 under RoC Chennai, Tamil Nadu, is a registered
                 software development company in Arakkonam, Tamil Nadu, focused on
                 helping businesses adopt modern technology.
               </p>
@@ -81,8 +81,8 @@ export default function About() {
                 stronger digital experiences.
               </p>
               <p className="body-md" style={{ marginBottom: '32px', color: 'var(--text-secondary)' }}>
-                <strong>Registered Office:</strong> No. 34, Sathyamoorthy Street (2nd Floor),
-                Stuartpet, Arakkonam – 631001, Tamil Nadu, India ·{' '}
+                <strong>Registered Office:</strong> No. 34, Sathyamoorthy Street,
+                Stuartpet, Arakkonam, Tamil Nadu – 631001, India ·{' '}
                 <strong>Email:</strong>{' '}
                 <a href="mailto:hr@zentavixpvtltd.com">hr@zentavixpvtltd.com</a> ·{' '}
                 <strong>Phone:</strong>{' '}
