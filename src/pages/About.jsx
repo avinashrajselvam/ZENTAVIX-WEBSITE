@@ -30,11 +30,11 @@ export default function About() {
           <div className="hero-text">
             <div className="hero-eyebrow">
               <span style={{ width: 6, height: 6, background: '#168BFF', borderRadius: '50%', display: 'inline-block' }} />
-              ABOUT ZENTAVIX
+              ABOUT ZENTAVIX PRIVATE LIMITED
             </div>
             <h1 className="hero-title">
-              Technology With<br />
-              <span className="accent">a Purpose</span>
+              Zentavix Private Limited —{' '}
+              <span className="accent">Technology With a Purpose</span>
             </h1>
             <p className="hero-subtitle">
               We help businesses turn ideas, challenges, and opportunities into
@@ -69,15 +69,24 @@ export default function About() {
               <span className="eyebrow">Who We Are</span>
               <h2 className="display-md" style={{ marginBottom: '24px' }}>Who We Are</h2>
               <p className="body-lg" style={{ marginBottom: '20px' }}>
-                Zentavix Private Limited (CIN: U62011TN2026PTC197506) is a registered
+                <strong>Zentavix Private Limited</strong> (CIN: U62011TN2026PTC197506),
+                incorporated on September 7, 2026 under RoC-Chennai, is a registered
                 software development company in Arakkonam, Tamil Nadu, focused on
                 helping businesses adopt modern technology.
               </p>
-              <p className="body-lg" style={{ marginBottom: '32px' }}>
+              <p className="body-lg" style={{ marginBottom: '20px' }}>
                 We bring together software development, web and mobile solutions, AI,
                 automation, digital marketing, UI/UX, integrations, and technology
                 consulting to help businesses operate more efficiently and create
                 stronger digital experiences.
+              </p>
+              <p className="body-md" style={{ marginBottom: '32px', color: 'var(--text-secondary)' }}>
+                <strong>Registered Office:</strong> No. 34, Sathyamoorthy Street (2nd Floor),
+                Stuartpet, Arakkonam – 631001, Tamil Nadu, India ·{' '}
+                <strong>Email:</strong>{' '}
+                <a href="mailto:hr@zentavixpvtltd.com">hr@zentavixpvtltd.com</a> ·{' '}
+                <strong>Phone:</strong>{' '}
+                <a href="tel:+919445370088">+91 94453 70088</a>
               </p>
               <Link
                 to="/contact"
