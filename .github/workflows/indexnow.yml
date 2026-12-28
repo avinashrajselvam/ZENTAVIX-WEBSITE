@@ -9,6 +9,13 @@ on:
         required: false
         default: ''
 
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-${{ github.event.deployment.sha || github.run_id }}
+  cancel-in-progress: false
+
 jobs:
   submit-indexnow:
     if: >
@@ -17,22 +24,42 @@ jobs:
         github.event_name == 'deployment_status' &&
         github.event.deployment_status.state == 'success' &&
         github.event.deployment.environment == 'Production' &&
-        github.event.deployment.ref == 'main'
+        github.event.deployment_status.environment == 'Production' &&
+        github.event.deployment.creator.login == 'vercel[bot]' &&
+        startsWith(github.event.deployment_status.target_url, 'https://zentavix-website-')
       )
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout deployed commit
         uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          ref: ${{ github.event.deployment.sha || github.sha }}
+          fetch-depth: 0
+
+      - name: Validate deployment SHA is latest origin/main
+        id: validate_deploy
+        if: github.event_name == 'deployment_status'
+        env:
+          DEPLOY_SHA: ${{ github.event.deployment.sha }}
+        run: |
+          git fetch origin main --depth=1
+          MAIN_SHA=$(git rev-parse origin/main)
+          if [ "$DEPLOY_SHA" != "$MAIN_SHA" ]; then
+            echo "Deployment SHA ($DEPLOY_SHA) is not latest origin/main ($MAIN_SHA). Skipping stale/non-main deployment."
+            echo "should_submit=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_submit=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Setup Node.js
+        if: github.event_name == 'workflow_dispatch' || steps.validate_deploy.outputs.should_submit == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
-      - name: Verify production IndexNow key file and submit changed URLs
+      - name: Verify live IndexNow key file and submit changed URLs
+        if: github.event_name == 'workflow_dispatch' || steps.validate_deploy.outputs.should_submit == 'true'
         env:
           INPUT_URLS: ${{ github.event.inputs.urls }}
         run: |
