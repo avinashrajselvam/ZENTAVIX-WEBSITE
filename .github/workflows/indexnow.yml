@@ -1,0 +1,43 @@
+name: IndexNow Production Notification
+
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: 'Optional comma-separated production URLs or paths (defaults to changed URLs)'
+        required: false
+        default: ''
+
+jobs:
+  submit-indexnow:
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      (
+        github.event_name == 'deployment_status' &&
+        github.event.deployment_status.state == 'success' &&
+        github.event.deployment.environment == 'Production' &&
+        github.event.deployment.ref == 'main'
+      )
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Verify production IndexNow key file and submit changed URLs
+        env:
+          INPUT_URLS: ${{ github.event.inputs.urls }}
+        run: |
+          if [ -n "$INPUT_URLS" ]; then
+            npm run indexnow:submit -- --urls "$INPUT_URLS"
+          else
+            npm run indexnow:submit -- --changed
+          fi
