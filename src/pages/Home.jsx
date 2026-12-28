@@ -297,11 +297,13 @@ export default function Home() {
         <div className="container">
           <div className="section-header reveal">
             <span className="eyebrow">Technology That Works</span>
-            <h2 className="display-md">Technology That Works for Your Business</h2>
+            <h2 className="display-md">Zentavix Private Limited: Technology That Works for Your Business</h2>
             <p className="body-lg">
-              Every business has different challenges. Based in Arakkonam, Tamil Nadu,
-              Zentavix combines software engineering, creativity, and business
-              understanding to deliver practical IT solutions in Arakkonam and beyond.
+              Every business has different challenges. Based in Arakkonam, Tamil Nadu,{' '}
+              <strong>Zentavix Private Limited</strong> (Zentavix Pvt Ltd) combines software
+              engineering, creativity, and business understanding to deliver practical IT
+              solutions in Arakkonam and across India.{' '}
+              <Link to="/about" className="link-arrow">About Zentavix Private Limited</Link>
             </p>
           </div>
           <div className="grid-3 intro-highlights">
@@ -470,7 +472,7 @@ export default function Home() {
               className="btn btn-outline-white btn-lg"
               onClick={() => trackEvent('cta_click', { location: 'home_bottom_cta', cta_name: 'contact_zentavix' })}
             >
-              Contact Zentavix
+              Contact Zentavix Private Limited
             </Link>
           </div>
         </div>

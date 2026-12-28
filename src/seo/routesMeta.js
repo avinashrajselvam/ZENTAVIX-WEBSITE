@@ -4,18 +4,18 @@ export const DEFAULT_IMAGE = `${SITE_URL}/logo.png`;
 export const PUBLIC_ROUTES_META = {
   '/': {
     canonicalPath: '/',
-    title: 'Zentavix Private Limited | Software Development Company in Arakkonam',
+    title: 'Zentavix Private Limited | Software Development & IT Solutions',
     description:
       'Zentavix Private Limited is a software development and IT solutions company in Arakkonam, Tamil Nadu, delivering custom software, web, mobile, AI, and automation.',
-    ogTitle: 'Zentavix Private Limited | Software Development Company in Arakkonam',
+    ogTitle: 'Zentavix Private Limited | Software Development & IT Solutions',
     ogDescription:
       'Software development, web & mobile apps, AI solutions, and IT services in Arakkonam, Tamil Nadu.',
   },
   '/about': {
     canonicalPath: '/about',
-    title: 'About Zentavix Private Limited | IT Solutions in Arakkonam, Tamil Nadu',
+    title: 'About Zentavix Private Limited | Registered Software Company in Arakkonam',
     description:
-      'Learn about Zentavix Private Limited (CIN: U62011TN2026PTC197506), a software development and IT solutions company in Arakkonam, Tamil Nadu.',
+      'About Zentavix Private Limited (CIN: U62011TN2026PTC197506), incorporated September 7, 2026 in Arakkonam, Tamil Nadu — software development and IT solutions.',
     breadcrumbs: [
       { name: 'Home', path: '/' },
       { name: 'About', path: '/about' },
