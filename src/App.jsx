@@ -15,7 +15,17 @@ import AdminDashboard from './pages/admin/AdminDashboard';
 import NotFound from './pages/NotFound';
 import WhatsAppWidget from './components/WhatsAppWidget';
 import AIChatbot from './components/AIChatbot';
+import CookieConsent from './components/CookieConsent';
+import { trackPageView } from './lib/analytics';
 import './App.css';
+
+function AnalyticsTracker() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    trackPageView(pathname, document.title);
+  }, [pathname]);
+  return null;
+}
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -47,6 +57,7 @@ function Layout() {
       <Footer />
       <AIChatbot />
       <WhatsAppWidget />
+      <CookieConsent />
     </>
   );
 }
@@ -55,6 +66,7 @@ export function AppShell() {
   return (
     <>
       <ScrollToTop />
+      <AnalyticsTracker />
       <Layout />
     </>
   );

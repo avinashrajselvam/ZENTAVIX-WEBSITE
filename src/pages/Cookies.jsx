@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import SeoHead from '../components/SeoHead';
+import { openCookiePreferences } from '../lib/analytics';
 import { PUBLIC_ROUTES_META } from '../seo/routesMeta';
 
 export default function Cookies() {
@@ -34,18 +35,25 @@ export default function Cookies() {
             <div>
               <h2 className="heading-md" style={{ marginBottom: '10px' }}>1. How We Use Cookies &amp; Browser Storage</h2>
               <p className="body-md">
-                <strong>Zentavix Private Limited</strong> does not currently use third-party advertising,
-                retargeting, or behavioral tracking cookies on public pages of{' '}
-                <strong>https://www.zentavixpvtltd.com/</strong>.
+                <strong>Zentavix Private Limited</strong> does not use third-party advertising, retargeting, or
+                ad-personalization cookies on <strong>https://www.zentavixpvtltd.com/</strong>. Using Google
+                Consent Mode v2, analytics and advertising storage remain <strong>denied by default</strong>, and
+                optional Google Analytics 4 is loaded only after you explicitly click Accept.
               </p>
             </div>
 
             <div>
-              <h2 className="heading-md" style={{ marginBottom: '10px' }}>2. Essential &amp; Third-Party Technical Storage</h2>
+              <h2 className="heading-md" style={{ marginBottom: '10px' }}>2. Essential, Analytics &amp; Third-Party Storage</h2>
               <ul style={{ paddingLeft: '20px', display: 'grid', gap: '6px' }} className="body-md">
                 <li>
-                  <strong>Admin Authentication:</strong> Essential session tokens are stored by Supabase
-                  only when an authorized administrator signs in to the private admin portal.
+                  <strong>Essential Preference &amp; Auth Storage:</strong> Stores your cookie consent choice
+                  locally in your browser, and Supabase stores essential session tokens only when an authorized
+                  administrator signs in to the private admin portal.
+                </li>
+                <li>
+                  <strong>Analytics (Google Analytics 4 — Consent Required):</strong> Activated only after your
+                  explicit consent to measure aggregated, non-personal page views and feature interactions.
+                  Advertising storage and ad personalization remain permanently denied.
                 </li>
                 <li>
                   <strong>Embedded Map:</strong> The interactive office location map on our{' '}
@@ -56,13 +64,16 @@ export default function Cookies() {
             </div>
 
             <div>
-              <h2 className="heading-md" style={{ marginBottom: '10px' }}>3. Managing Cookies</h2>
-              <p className="body-md">
-                You can control or clear cookies and browser storage at any time through your browser settings.
-                For more information about how we handle data, see our{' '}
+              <h2 className="heading-md" style={{ marginBottom: '10px' }}>3. Managing or Withdrawing Consent</h2>
+              <p className="body-md" style={{ marginBottom: '12px' }}>
+                You can accept, reject, or withdraw your analytics consent at any time using our Cookie
+                Preferences control or through your browser settings. For more information, see our{' '}
                 <Link to="/privacy">Privacy Policy</Link> or contact{' '}
                 <a href="mailto:hr@zentavixpvtltd.com">hr@zentavixpvtltd.com</a>.
               </p>
+              <button type="button" className="btn btn-secondary btn-sm" onClick={openCookiePreferences}>
+                Manage Cookie Preferences
+              </button>
             </div>
           </div>
         </div>

@@ -3,6 +3,7 @@ import {
   Mail, Phone, MapPin, MessageCircle,
   ArrowRight
 } from 'lucide-react';
+import { openCookiePreferences, trackEvent } from '../lib/analytics';
 
 import './Footer.css';
 
@@ -107,7 +108,11 @@ export default function Footer() {
             <p className="footer__cta-label">Ready to Start?</p>
             <h3 className="footer__cta-title">Let's Build Something Smarter Together.</h3>
           </div>
-          <Link to="/contact" className="btn btn-white btn-lg footer__cta-btn">
+          <Link
+            to="/contact"
+            className="btn btn-white btn-lg footer__cta-btn"
+            onClick={() => trackEvent('get_quote_click', { location: 'footer_cta', cta_name: 'get_free_consultation' })}
+          >
             Get a Free Consultation
             <ArrowRight size={18} />
           </Link>
@@ -131,11 +136,19 @@ export default function Footer() {
                 Smart Technology. Digital Solutions. Business Growth.
               </p>
               <div className="footer__contact-list">
-                <a href="mailto:hr@zentavixpvtltd.com" className="footer__contact-item">
+                <a
+                  href="mailto:hr@zentavixpvtltd.com"
+                  className="footer__contact-item"
+                  onClick={() => trackEvent('email_click', { location: 'footer' })}
+                >
                   <Mail size={15} />
                   <span>hr@zentavixpvtltd.com</span>
                 </a>
-                <a href="tel:+919445370088" className="footer__contact-item">
+                <a
+                  href="tel:+919445370088"
+                  className="footer__contact-item"
+                  onClick={() => trackEvent('phone_click', { location: 'footer' })}
+                >
                   <Phone size={15} />
                   <span>+91 94453 70088</span>
                 </a>
@@ -144,6 +157,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="footer__contact-item"
+                  onClick={() => trackEvent('whatsapp_click', { location: 'footer' })}
                 >
                   <MessageCircle size={15} />
                   <span>WhatsApp Us</span>
@@ -154,6 +168,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="footer__contact-item footer__contact-item--address"
                   title="Open in Google Maps"
+                  onClick={() => trackEvent('map_click', { location: 'footer' })}
                 >
                   <MapPin size={16} className="footer__address-icon" />
                   <span>No. 34, Sathyamoorthy Street (2nd Floor), Stuartpet, Arakkonam - 631001</span>
@@ -170,6 +185,7 @@ export default function Footer() {
                     className="footer__social-btn"
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackEvent('social_click', { platform: label, location: 'footer' })}
                   >
                     <Icon size={17} />
                   </a>
@@ -222,6 +238,16 @@ export default function Footer() {
                     <Link to={l.to} className="footer__link">{l.label}</Link>
                   </li>
                 ))}
+                <li>
+                  <button
+                    type="button"
+                    className="footer__link"
+                    style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', font: 'inherit' }}
+                    onClick={openCookiePreferences}
+                  >
+                    Cookie Preferences
+                  </button>
+                </li>
               </ul>
             </div>
           </div>

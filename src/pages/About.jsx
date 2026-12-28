@@ -6,6 +6,7 @@ import {
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import SeoHead from '../components/SeoHead';
 import { PUBLIC_ROUTES_META } from '../seo/routesMeta';
+import { trackEvent } from '../lib/analytics';
 import './About.css';
 
 const values = [
@@ -40,11 +41,19 @@ export default function About() {
               practical digital solutions.
             </p>
             <div className="hero-actions">
-              <Link to="/contact" className="btn btn-white btn-lg">
+              <Link
+                to="/contact"
+                className="btn btn-white btn-lg"
+                onClick={() => trackEvent('cta_click', { location: 'about_hero', cta_name: 'talk_to_zentavix' })}
+              >
                 Talk to Zentavix
                 <ArrowRight size={18} />
               </Link>
-              <Link to="/services" className="btn btn-outline-white btn-lg">
+              <Link
+                to="/services"
+                className="btn btn-outline-white btn-lg"
+                onClick={() => trackEvent('cta_click', { location: 'about_hero', cta_name: 'our_services' })}
+              >
                 Our Services
               </Link>
             </div>
@@ -70,7 +79,11 @@ export default function About() {
                 consulting to help businesses operate more efficiently and create
                 stronger digital experiences.
               </p>
-              <Link to="/contact" className="btn btn-primary btn-lg">
+              <Link
+                to="/contact"
+                className="btn btn-primary btn-lg"
+                onClick={() => trackEvent('cta_click', { location: 'about_who_we_are', cta_name: 'start_conversation' })}
+              >
                 Start a Conversation
                 <ArrowRight size={18} />
               </Link>
@@ -189,7 +202,11 @@ export default function About() {
             Whether you have a specific project in mind or need help figuring out the
             right approach, we're here to help.
           </p>
-          <Link to="/contact" className="btn btn-primary btn-lg">
+          <Link
+            to="/contact"
+            className="btn btn-primary btn-lg"
+            onClick={() => trackEvent('cta_click', { location: 'about_bottom_cta', cta_name: 'talk_to_zentavix' })}
+          >
             Talk to Zentavix
             <ArrowRight size={18} />
           </Link>

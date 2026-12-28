@@ -8,6 +8,7 @@ import {
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import SeoHead from '../components/SeoHead';
 import { PUBLIC_ROUTES_META } from '../seo/routesMeta';
+import { trackEvent } from '../lib/analytics';
 import './Home.css';
 
 /* ── Data ────────────────────────────────────────────────────── */
@@ -265,11 +266,19 @@ export default function Home() {
               services across Tamil Nadu.
             </p>
             <div className="hero-actions">
-              <Link to="/contact" className="btn btn-white btn-lg">
+              <Link
+                to="/contact"
+                className="btn btn-white btn-lg"
+                onClick={() => trackEvent('get_quote_click', { location: 'home_hero', cta_name: 'get_free_consultation' })}
+              >
                 Get a Free Consultation
                 <ArrowRight size={18} />
               </Link>
-              <Link to="/services" className="btn btn-outline-white btn-lg">
+              <Link
+                to="/services"
+                className="btn btn-outline-white btn-lg"
+                onClick={() => trackEvent('cta_click', { location: 'home_hero', cta_name: 'explore_services' })}
+              >
                 Explore Our Services
               </Link>
             </div>
@@ -329,7 +338,11 @@ export default function Home() {
                 </div>
                 <h3 className="service-card__title">{title}</h3>
                 <p className="service-card__desc">{desc}</p>
-                <Link to="/services" className="link-arrow service-card__link">
+                <Link
+                  to="/services"
+                  className="link-arrow service-card__link"
+                  onClick={() => trackEvent('service_view', { service_category: title, source: 'home_grid' })}
+                >
                   Explore Services <ChevronRight size={16} />
                 </Link>
               </div>
@@ -444,11 +457,19 @@ export default function Home() {
             Tell us what you want to build, improve, automate, or grow.
           </p>
           <div className="hero-actions" style={{ justifyContent: 'center' }}>
-            <Link to="/contact" className="btn btn-white btn-lg">
+            <Link
+              to="/contact"
+              className="btn btn-white btn-lg"
+              onClick={() => trackEvent('get_quote_click', { location: 'home_bottom_cta', cta_name: 'get_free_consultation' })}
+            >
               Get a Free Consultation
               <ArrowRight size={18} />
             </Link>
-            <Link to="/contact" className="btn btn-outline-white btn-lg">
+            <Link
+              to="/contact"
+              className="btn btn-outline-white btn-lg"
+              onClick={() => trackEvent('cta_click', { location: 'home_bottom_cta', cta_name: 'contact_zentavix' })}
+            >
               Contact Zentavix
             </Link>
           </div>

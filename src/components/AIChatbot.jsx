@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { Bot, X, Send, Sparkles, RotateCcw, ArrowRight } from 'lucide-react';
 import { askZentaAI } from '../lib/aiChatbot';
+import { trackEvent } from '../lib/analytics';
 import { Link } from 'react-router-dom';
 import './AIChatbot.css';
 
@@ -54,6 +55,10 @@ export default function AIChatbot() {
   const handleSend = async (textToSend) => {
     const query = (textToSend || input).trim();
     if (!query || loading) return;
+
+    trackEvent('chatbot_interaction', {
+      interaction_type: textToSend ? 'suggestion' : 'custom_query',
+    });
 
     const userMsg = {
       id: nextIdRef.current++,
@@ -201,7 +206,10 @@ export default function AIChatbot() {
           <div className="ai-chat-cta-bar">
             <Link
               to="/contact"
-              onClick={() => setIsOpen(false)}
+              onClick={() => {
+                trackEvent('get_quote_click', { location: 'chatbot', cta_name: 'get_quote' });
+                setIsOpen(false);
+              }}
               className="ai-cta-link"
             >
               Get a Quote <ArrowRight size={12} />
@@ -211,6 +219,7 @@ export default function AIChatbot() {
               target="_blank"
               rel="noopener noreferrer"
               className="ai-cta-link whatsapp"
+              onClick={() => trackEvent('whatsapp_click', { location: 'chatbot' })}
             >
               <WhatsAppIcon size={13} /> WhatsApp
             </a>
@@ -247,7 +256,12 @@ export default function AIChatbot() {
       {/* Floating Launcher Button */}
       <button
         className={`ai-launcher-btn ${isOpen ? 'active' : ''}`}
-        onClick={() => setIsOpen(!isOpen)}
+        onClick={() => {
+          if (!isOpen) {
+            trackEvent('chatbot_open', { location: 'floating_widget' });
+          }
+          setIsOpen(!isOpen);
+        }}
         aria-label="Open AI Assistant"
         title="Chat with Zenta AI"
       >
