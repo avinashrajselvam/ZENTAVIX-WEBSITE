@@ -36,7 +36,7 @@ export default function PrivacyPolicy() {
               <p className="body-md">
                 This website (<strong>https://www.zentavixpvtltd.com/</strong>) is operated by{' '}
                 <strong>Zentavix Private Limited</strong> (CIN: U62011TN2026PTC197506), located at
-                No. 34, Sathyamoorthy Street (2nd Floor), Stuartpet, Arakkonam – 631001, Tamil Nadu, India.
+                No. 34, Sathyamoorthy Street, Stuartpet, Arakkonam, Tamil Nadu – 631001, India.
               </p>
             </div>
 

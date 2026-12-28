@@ -171,7 +171,7 @@ export default function Footer() {
                   onClick={() => trackEvent('map_click', { location: 'footer' })}
                 >
                   <MapPin size={16} className="footer__address-icon" />
-                  <span>No. 34, Sathyamoorthy Street (2nd Floor), Stuartpet, Arakkonam - 631001</span>
+                  <span>No. 34, Sathyamoorthy Street, Stuartpet, Arakkonam, Tamil Nadu – 631001</span>
                 </a>
               </div>
 

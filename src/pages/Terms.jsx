@@ -73,7 +73,7 @@ export default function Terms() {
                 These terms are governed by the laws of India, with proposed jurisdiction of the competent
                 courts serving Arakkonam, Tamil Nadu, India. For questions, contact{' '}
                 <a href="mailto:hr@zentavixpvtltd.com">hr@zentavixpvtltd.com</a> or visit our registered office
-                at No. 34, Sathyamoorthy Street (2nd Floor), Stuartpet, Arakkonam – 631001, Tamil Nadu.
+                at No. 34, Sathyamoorthy Street, Stuartpet, Arakkonam, Tamil Nadu – 631001, India.
               </p>
             </div>
           </div>
