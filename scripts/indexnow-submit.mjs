@@ -53,14 +53,61 @@ const GLOBAL_PUBLIC_FILES = new Set([
 ]);
 
 function readChangedUrlsFromGit(range = 'HEAD~1..HEAD') {
-  const output = execFileSync('git', ['diff', '--name-only', range], {
-    cwd: rootDir,
-    encoding: 'utf-8',
-  });
-  const changedFiles = output
-    .split(/\r?\n/)
-    .map((f) => f.trim().replace(/\\/g, '/'))
-    .filter(Boolean);
+  let changedFiles = [];
+
+  try {
+    const output = execFileSync('git', ['diff', '--name-only', range], {
+      cwd: rootDir,
+      encoding: 'utf-8',
+    });
+    changedFiles = output
+      .split(/\r?\n/)
+      .map((f) => f.trim().replace(/\\/g, '/'))
+      .filter(Boolean);
+  } catch (rangeError) {
+    console.warn(`Could not resolve change range "${range}": ${rangeError.message.split('\n')[0]}`);
+
+    try {
+      const headDetails = execFileSync('git', ['rev-list', '--parents', '-n', '1', 'HEAD'], {
+        cwd: rootDir,
+        encoding: 'utf-8',
+      }).trim().split(/\s+/);
+
+      if (headDetails.length > 1) {
+        const parentSha = headDetails[1];
+        const output = execFileSync(
+          'git',
+          ['diff', '--name-only', `${parentSha}..HEAD`],
+          { cwd: rootDir, encoding: 'utf-8' }
+        );
+        changedFiles = output
+          .split(/\r?\n/)
+          .map((f) => f.trim().replace(/\\/g, '/'))
+          .filter(Boolean);
+      } else {
+        const isShallow = execFileSync('git', ['rev-parse', '--is-shallow-repository'], {
+          cwd: rootDir,
+          encoding: 'utf-8',
+        }).trim() === 'true';
+
+        if (!isShallow) {
+          const output = execFileSync(
+            'git',
+            ['diff-tree', '--root', '--no-commit-id', '--name-only', '-r', 'HEAD'],
+            { cwd: rootDir, encoding: 'utf-8' }
+          );
+          changedFiles = output
+            .split(/\r?\n/)
+            .map((f) => f.trim().replace(/\\/g, '/'))
+            .filter(Boolean);
+        } else {
+          console.warn('Cannot determine changed files because the Git checkout is shallow.');
+        }
+      }
+    } catch (fallbackError) {
+      console.warn(`Could not determine changed files from Git history: ${fallbackError.message.split('\n')[0]}`);
+    }
+  }
 
   if (changedFiles.includes(`public/${KEY_FILENAME}`)) {
     return readSitemapUrls();
